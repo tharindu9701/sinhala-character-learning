@@ -1,0 +1,12 @@
+numpy
+opencv-python-headless
+scikit-learn
+matplotlib
+joblib
+pillow
+tensorflow
+
+# tensorflowjs pulls in tensorflow_decision_forests, whose bundled protobuf
+# gencode conflicts with the protobuf version `tensorflow` itself requires.
+# Install it in a separate venv (see ml/requirements-tfjs.txt) rather than
+# here.

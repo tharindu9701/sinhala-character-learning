@@ -24,18 +24,33 @@ docs/         ML task definition and write-ups
 
 ## Status
 
-- [x] Dataset cleaned and documented (270 images, 4 balanced classes)
-- [x] k-NN baseline: 87% test accuracy (see `notebooks/02_train_knn_baseline.ipynb`)
-- [ ] CNN model trained on properly-sized, augmented images
-- [ ] Baseline vs CNN comparison written up
+- [x] Dataset cleaned and documented (269 images, 4 balanced classes)
+- [x] k-NN baseline retrained on a reproducible split
+- [x] CNN trained on 32x32 images with rotation/shift/zoom augmentation
+- [x] Baseline vs CNN comparison (below)
 - [ ] In-browser web demo (TensorFlow.js)
 
-## Baseline vs target
+## Results
 
-The original prototype is a k-NN classifier on images downsampled to 8x8 pixels — a floor to beat,
-not a portfolio result on its own. The rebuild trains a small CNN on 32x32 images with augmentation
-and compares it against the same k-NN baseline on an identical, reproducible train/test split. See
-[docs/ml-task.md](docs/ml-task.md) for why the comparison is structured this way.
+Both models were evaluated on the exact same held-out 54-image test set (`ml/preprocess.py` builds
+one shared, stratified, seeded split so the comparison is apples-to-apples).
+
+| Model | Test accuracy |
+|---|---|
+| k-NN baseline (8x8, k=5) | 87.0% |
+| CNN (32x32, augmented) | 90.7% |
+
+A small, honest improvement — appropriate for a ~270-image dataset. Per-class breakdown and
+confusion matrices are in [results/comparison.json](results/comparison.json) and
+`results/*_confusion.png`. Reproduce with:
+
+```bash
+source .venv/bin/activate   # or: python -m venv .venv && pip install -r ml/requirements.txt
+python ml/preprocess.py
+python ml/train_knn.py
+python ml/train_cnn.py
+python ml/evaluate.py
+```
 
 ## Running the notebooks
 
