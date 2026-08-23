@@ -17,8 +17,8 @@ notebooks/    the ML pipeline, in order
   02_train_knn_baseline.ipynb  train + evaluate the k-NN baseline
   03_gui_demo.ipynb            Tkinter desktop demo (legacy, superseded by app/)
 models/       trained model artifacts (sinhala-character-knn.sav)
-ml/           CNN preprocessing / training / evaluation scripts (in progress)
-app/          React + TensorFlow.js web app for live in-browser prediction (in progress)
+ml/           CNN preprocessing / training / evaluation scripts
+app/          React + TensorFlow.js web app for live in-browser prediction
 docs/         ML task definition and write-ups
 ```
 
@@ -28,7 +28,7 @@ docs/         ML task definition and write-ups
 - [x] k-NN baseline retrained on a reproducible split
 - [x] CNN trained on 32x32 images with rotation/shift/zoom augmentation
 - [x] Baseline vs CNN comparison (below)
-- [ ] In-browser web demo (TensorFlow.js)
+- [x] In-browser web demo (TensorFlow.js)
 
 ## Results
 
@@ -58,3 +58,14 @@ python ml/evaluate.py
 pip install numpy opencv-python scikit-learn matplotlib joblib
 jupyter notebook notebooks/01_build_dataset.ipynb
 ```
+
+## Running the web app
+
+```bash
+cd app
+npm install
+npm run dev
+```
+
+Draw a character on the canvas and the CNN (converted to TensorFlow.js, see `app/public/model/`)
+predicts it live, entirely in the browser.

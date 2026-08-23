@@ -1,0 +1,185 @@
+.app {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 24px;
+  box-sizing: border-box;
+}
+
+.app-header {
+  max-width: 640px;
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.subtitle {
+  margin-top: 12px;
+  color: var(--text);
+}
+
+.legend {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.legend-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.legend-glyph {
+  font-size: 28px;
+  color: var(--text-h);
+}
+
+.legend-name {
+  font-size: 13px;
+  color: var(--text);
+  font-family: var(--mono);
+}
+
+.app-main {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.canvas-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.drawing-canvas {
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.canvas-controls button {
+  font-family: var(--sans);
+  font-size: 15px;
+  padding: 8px 20px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-h);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.canvas-controls button:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-bg);
+}
+
+.result-panel {
+  width: 300px;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--code-bg);
+}
+
+.status {
+  color: var(--text);
+}
+
+.status-error {
+  color: #e5484d;
+}
+
+.prediction {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.prediction-glyph {
+  font-size: 96px;
+  line-height: 1;
+  color: var(--text-h);
+}
+
+.prediction-name {
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: 15px;
+  color: var(--text);
+}
+
+.prob-bars {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.prob-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.prob-label {
+  width: 20px;
+  font-size: 16px;
+  color: var(--text-h);
+  text-align: center;
+}
+
+.prob-track {
+  flex: 1;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.prob-fill {
+  height: 100%;
+  background: var(--text);
+  opacity: 0.5;
+  border-radius: 4px;
+  transition: width 0.2s ease-out;
+}
+
+.prob-fill-top {
+  background: var(--accent);
+  opacity: 1;
+}
+
+.prob-value {
+  width: 34px;
+  font-size: 13px;
+  font-family: var(--mono);
+  color: var(--text);
+  text-align: right;
+}
+
+.app-footer {
+  margin-top: 56px;
+  max-width: 520px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--text);
+}

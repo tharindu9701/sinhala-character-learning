@@ -8,6 +8,7 @@ __pycache__/
 .ipynb_checkpoints/
 venv/
 .venv/
+.venv-*/
 *.egg-info/
 
 # Node / web app
@@ -23,3 +24,6 @@ ml/checkpoints/
 # Editor
 .vscode/
 .idea/
+
+# Claude Code local settings (machine-specific, not project config)
+.claude/
